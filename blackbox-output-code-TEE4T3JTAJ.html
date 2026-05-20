@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Melody Quest | Registration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-pink: #ffb7b2;
+            --soft-pink: #ffdac1;
+            --bg-purple: #f3e5f5;
+            --text-color: #5d5d5d;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-purple);
+            background-image: radial-gradient(#ffb7b2 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: var(--white);
+            width: 100%;
+            max-width: 450px;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 25px rgba(255, 183, 178, 0.3);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        h1 {
+            text-align: center;
+            color: #ff9aa2;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        p.subtitle {
+            text-align: center;
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+            color: #888;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: #ff9aa2;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #f0f0f0;
+            border-radius: 15px;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s;
+            background: #fafafa;
+        }
+
+        input:focus {
+            border-color: #ff9aa2;
+            background: #fff;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #ff9aa2;
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #ff8085;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 154, 162, 0.4);
+        }
+
+        .icon {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* Hidden Admin Link */
+        .admin-link {
+            position: absolute;
+            bottom: 10px;
+            right: 15px;
+            font-size: 0.7rem;
+            color: #f0f0f0; /* Hard to see */
+            cursor: pointer;
+            text-decoration: none;
+        }
+        
+        .admin-link:hover { color: #ff9aa2; }
+
+        /* Admin Dashboard Styles */
+        #admin-panel {
+            display: none;
+            max-width: 800px;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .logout-btn {
+            background: #ccc;
+            width: auto;
+            padding: 8px 20px;
+            font-size: 0.9rem;
+        }
+        .logout-btn:hover { background: #bbb; }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 10px;
+        }
+
+        th {
+            text-align: left;
+            color: #ff9aa2;
+            padding: 10px;
+            font-size: 0.9rem;
+        }
+
+        td {
+            background: #f9f9f9;
+            padding: 15px;
+            border-top: 1px solid #fff;
+            border-bottom: 1px solid #fff;
+        }
+        
+        tr td:first-child { border-radius: 10px 0 0 10px; }
+        tr td:last-child { border-radius: 0 10px 10px 0; }
+
+        /* Login Modal */
+        #login-modal {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255,255,255,0.95);
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+        
+        .success-msg {
+            display: none;
+            text-align: center;
+            color: #a2d2ff;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- USER REGISTRATION PAGE -->
+    <div class="container" id="register-page">
+        <span class="icon">🎤✨</span>
+        <h1>Melody Quest</h1>
+        <p class="subtitle">Join the biggest music competition of the year!</p>
+
+        <form id="registrationForm">
+            <div class="input-group">
+                <label>Your Name</label>
+                <input type="text" id="name" placeholder="e.g., Luna Lovegood" required>
+            </div>
+
+            <div class="input-group">
+                <label>Place (City / Country)</label>
+                <input type="text" id="place" placeholder="e.g., London, UK" required>
+            </div>
+
+            <div class="input-group">
+                <label>Contact Info</label>
+                <input type="text" id="contact" placeholder="Email or Phone Number" required>
+            </div>
+
+            <button type="submit">Register Now 🎵</button>
+        </form>
+        
+        <div class="success-msg" id="successMsg">
+            You're in! Good luck! 🍀
+        </div>
+
+        <a class="admin-link" onclick="showLogin()">Owner Login?</a>
+    </div>
+
+    <!-- ADMIN LOGIN OVERLAY -->
+    <div id="login-modal">
+        <div style="background:white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); text-align: center; width: 80%;">
+            <h3>Restricted Access</h3>
+            <p style="margin-bottom:15px; font-size:0.8rem; color:#888;">Please enter your credentials.</p>
+            <input type="password" id="adminPass" placeholder="Password">
+            <button onclick="verifyAdmin()" style="margin-top:15px;">Enter</button>
+            <button onclick="closeLogin()" style="margin-top:5px; background:#f0f0f0; color:#888; font-size:0.8rem; padding:10px;">Cancel</button>
+        </div>
+    </div>
+
+    <!-- ADMIN DASHBOARD PAGE -->
+    <div class="container" id="admin-panel">
+        <div class="admin-header">
+            <h2>Registrants 🐰</h2>
+            <button class="logout-btn" onclick="logout()">Log Out</button>
+        </div>
+        <p style="margin-bottom: 20px; font-size: 0.9rem;">Total Participants: <span id="count">0</span></p>
+        
+        <div style="overflow-x:auto;">
+            <table id="dataTable">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Place</th>
+                        <th>Contact</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Data appears here -->
+                </tbody>
+            </table>
+        </div>
+        <a href="#" onclick="logout()" style="display:block; text-align:center; margin-top:20px; color:#aaa; text-decoration:none; font-size:0.8rem;">Back to Home</a>
+    </div>
+
+    <script>
+        // --- LOGIC ---
+
+        // 1. Handle Registration
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const place = document.getElementById('place').value;
+            const contact = document.getElementById('contact').value;
+            const date = new Date().toLocaleDateString();
+            const registrant = { name, place, contact, date };
+
+            let data = JSON.parse(localStorage.getItem('musicRegistrants')) || [];
+            data.push(registrant);
+            localStorage.setItem('musicRegistrants', JSON.stringify(data));
+
+            document.getElementById('registrationForm').reset();
+            const msg = document.getElementById('successMsg');
+            msg.style.display = 'block';
+            setTimeout(() => { msg.style.display = 'none'; }, 3000);
+        });
+
+        // 2. Admin Logic (Password Hidden)
+        // We encode the password to base64 so it doesn't appear in plain text in the code
+        // 'music123' encoded is 'bXVzaWMxMjM='
+        const encodedPass = "bXVzaWMxMjM=";
+
+        function showLogin() {
+            document.getElementById('login-modal').style.display = 'flex';
+        }
+
+        function closeLogin() {
+            document.getElementById('login-modal').style.display = 'none';
+            document.getElementById('adminPass').value = '';
+        }
+
+        function verifyAdmin() {
+            const input = document.getElementById('adminPass').value;
+            // Check if input matches the decoded base64 string
+            if (btoa(input) === encodedPass) {
+                document.getElementById('login-modal').style.display = 'none';
+                document.getElementById('register-page').style.display = 'none';
+                document.getElementById('admin-panel').style.display = 'block';
+                loadData();
+            } else {
+                alert('Access Denied');
+            }
+        }
+
+        function logout() {
+            document.getElementById('admin-panel').style.display = 'none';
+            document.getElementById('register-page').style.display = 'block';
+        }
+
+        function loadData() {
+            const data = JSON.parse(localStorage.getItem('musicRegistrants')) || [];
+            const tbody = document.querySelector('#dataTable tbody');
+            const countSpan = document.getElementById('count');
+            
+            tbody.innerHTML = '';
+            countSpan.innerText = data.length;
+
+            data.forEach(person => {
+                const row = `
+                    <tr>
+                        <td><b>${person.name}</b></td>
+                        <td>${person.place}</td>
+                        <td>${person.contact}</td>
+                        <td>${person.date}</td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+    </script>
+</body>
+</html>
